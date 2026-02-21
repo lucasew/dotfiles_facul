@@ -1,0 +1,13 @@
+[tools]
+trunk = "1.3.4"
+
+[tasks]
+lint = "trunk check"
+fmt = "trunk fmt"
+test = { depends = ["test:*"] }
+"test:noop" = { run = "echo 'No tests found'", hide = true }
+codegen = { depends = ["codegen:*"] }
+"codegen:noop" = { run = "echo 'No codegen found'", hide = true }
+install = { depends = ["install:*"] }
+"install:mise" = { run = "mise install", description = "Install mise tools" }
+ci = { depends = ["lint", "test"] }
