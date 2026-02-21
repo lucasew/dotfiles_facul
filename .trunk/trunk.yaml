@@ -21,6 +21,8 @@ lint:
     - linters: [ALL]
       paths:
         - ativar.sh
+        - items.txt
+        - links.txt
   enabled:
     - checkov@3.2.504
     - git-diff-check

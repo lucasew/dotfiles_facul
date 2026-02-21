@@ -17,6 +17,8 @@ permissions:
 jobs:
   autorelease:
     runs-on: ubuntu-latest
+    env:
+      MISE_TRUST: 1
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,6 +41,9 @@ jobs:
           title: "chore: update generated code"
           body: Automated changes by codegen task.
           branch: chore/codegen-update
+
+      - name: Debug Trunk
+        run: mise x trunk -- trunk --version
 
       - run: mise run ci
 
